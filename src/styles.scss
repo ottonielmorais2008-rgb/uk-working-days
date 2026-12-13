@@ -1,0 +1,52 @@
+// GOV.UK Frontend styles, loading only the parts this page uses.
+// The default GDS Transport font is not used: it is licensed for GOV.UK services only, so this independent
+// project uses the Arial fallback that GOV.UK Frontend itself specifies.
+@use "govuk-frontend/dist/govuk/base" as * with (
+  $govuk-font-family: (arial, sans-serif),
+  $govuk-assets-path: "/"
+);
+@use "govuk-frontend/dist/govuk/core";
+@use "govuk-frontend/dist/govuk/objects";
+@use "govuk-frontend/dist/govuk/components/button";
+@use "govuk-frontend/dist/govuk/components/checkboxes";
+@use "govuk-frontend/dist/govuk/components/date-input";
+@use "govuk-frontend/dist/govuk/components/error-message";
+@use "govuk-frontend/dist/govuk/components/error-summary";
+@use "govuk-frontend/dist/govuk/components/fieldset";
+@use "govuk-frontend/dist/govuk/components/footer";
+@use "govuk-frontend/dist/govuk/components/hint";
+@use "govuk-frontend/dist/govuk/components/input";
+@use "govuk-frontend/dist/govuk/components/label";
+@use "govuk-frontend/dist/govuk/components/notification-banner";
+@use "govuk-frontend/dist/govuk/components/phase-banner";
+@use "govuk-frontend/dist/govuk/components/radios";
+@use "govuk-frontend/dist/govuk/components/skip-link";
+@use "govuk-frontend/dist/govuk/components/summary-list";
+@use "govuk-frontend/dist/govuk/components/table";
+@use "govuk-frontend/dist/govuk/components/tag";
+@use "govuk-frontend/dist/govuk/components/warning-text";
+@use "govuk-frontend/dist/govuk/utilities";
+@use "govuk-frontend/dist/govuk/overrides";
+
+.data-note {
+  margin-top: govuk-spacing(6);
+  color: govuk-colour("black", $variant: "tint-25");
+}
+
+.result {
+  margin-top: govuk-spacing(8);
+  padding-top: govuk-spacing(6);
+  border-top: 5px solid govuk-colour("blue");
+}
+
+.site-header {
+  background: govuk-colour("black");
+  color: govuk-colour("white");
+  padding: govuk-spacing(3) 0;
+  border-bottom: 10px solid govuk-colour("blue");
+}
+
+.site-header__name {
+  @include govuk-font($size: 24, $weight: bold);
+  margin: 0;
+}
