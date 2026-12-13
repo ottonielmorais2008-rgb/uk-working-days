@@ -2,6 +2,8 @@
 
 Count the working days between two dates, or find the date a number of working days after a start date, for England and Wales, Scotland or Northern Ireland. Weekends and that nation's bank holidays are left out, and the bank holidays that were left out are listed so the answer can be checked.
 
+**Live site: https://uk-working-days-five.vercel.app**
+
 Built with React, TypeScript and [GOV.UK Frontend](https://frontend.design-system.service.gov.uk/) styles and Design System patterns. It is an independent portfolio project. It is **not** a GOV.UK service and does not use the GOV.UK crest or logo.
 
 ## What it does
@@ -95,15 +97,44 @@ npm run dev
 
 Also run and passing: `tsc --noEmit`, `eslint .` and `vite build`.
 
+### Live accessibility check
+
+On 13 December 2026 the deployed site (https://uk-working-days-five.vercel.app) was checked in headless Google Chrome with [axe-core](https://github.com/dequelabs/axe-core) 4.14 (WCAG 2.0 and 2.1 A and AA rules plus best-practice rules), using the real GOV.UK data and real layout and colour contrast.
+
+**Result: 16 page states, 0 violations, 0 items flagged as "needs review".** Colour contrast was evaluated on 11 to 251 elements per state.
+
+| State | Violations |
+| --- | ---: |
+| Start page with live GOV.UK data | 0 |
+| "Between two dates" fields revealed | 0 |
+| "After a start date" field revealed | 0 |
+| Error summary after an empty submit | 0 |
+| Date errors on start and end date | 0 |
+| Invalid number of working days | 0 |
+| Result: 21 to 31 December 2026, England and Wales (7 working days, 2 bank holidays listed) | 0 |
+| Result with no bank holidays (Scotland, 7 to 11 December 2026) | 0 |
+| Result with the outside-the-data warning | 0 |
+| Result: 10 working days after 10 March 2026, Northern Ireland | 0 |
+| Fallback banner after a simulated HTTP 503 | 0 |
+| Result calculated from the saved copy | 0 |
+| Fallback banner after a simulated network failure | 0 |
+| After a successful retry | 0 |
+| Loading state (request held open) | 0 |
+| 375 px wide viewport with a result | 0 |
+
+The same run also confirmed, in the browser: GOV.UK answered the requests from the deployed origin with HTTP 200 and `access-control-allow-origin: *`; focus moves to the error summary after a failed submit and to the result heading after a successful one; the page title starts with "Error:" when there are errors; and there is no horizontal overflow at 375 px.
+
+An automated check finds only part of the accessibility problems, so this is not a claim of WCAG conformance. See below for what is still untested.
+
 The date tests use real values from the GOV.UK data, for example 21 to 31 December 2026 is 7 working days in all three nations (25 December and the substitute Boxing Day on 28 December), and the same Easter fortnight (30 March to 10 April 2026) gives 8 in England and Wales, 9 in Scotland and 8 in Northern Ireland.
 
 ### Not yet tested
 
 - Manual testing with a screen reader (NVDA, JAWS, VoiceOver, TalkBack).
-- Real devices; only a headless desktop browser has been used.
+- Real devices; only headless desktop Chrome has been used for the live run.
 - Browsers other than Chrome.
 - Zoom to 200 to 400 percent, text-spacing overrides and Windows forced-colours mode.
-- Colour contrast and other layout-dependent rules in the automated unit tests (jsdom has no layout). These are meant to be covered by an axe run on the deployed site.
+- Colour contrast and other layout-dependent rules in the unit tests (jsdom has no layout). They were covered only by the live axe run above, in one browser.
 - Usability testing with real users.
 - The bank holiday data itself is GOV.UK's. It is not independently checked, and bank holidays announced after the data was last fetched are not known to the fallback copy.
 
